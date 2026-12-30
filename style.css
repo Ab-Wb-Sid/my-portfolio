@@ -125,3 +125,6 @@ footer{padding-bottom:26px}.facts{grid-template-columns:minmax(0,1fr)}#links .mo
 @media(max-width:1000px){#soft{margin-top:36px}}
 .chip i{width:62px;height:62px}.chip img{width:36px;height:36px}.bar span{display:flex;flex-wrap:wrap;gap:0 26px;justify-content:flex-end}
 @media(max-width:760px){.chip i{width:46px;height:46px}.chip img{width:26px;height:26px}.chip{font-size:12px;gap:3px}}
+/* The plain name, shown while the 3D loads or where it cannot run */
+h1{font-size:min(10.4vw,18svh);top:21svh}
+@media(max-width:760px){h1{font-size:min(21vw,13svh)}}
