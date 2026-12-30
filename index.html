@@ -1,15 +1,120 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-    <title>Abdul Wahab Siddiqi | Software Engineer</title>
-    <meta name="description" content="Portfolio of Abdul Wahab Siddiqi — Software Engineer, Full-Stack Developer & Digital Marketer. Building scalable systems, AI-powered automation, and elegant web experiences." />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<title>Abdul Wahab Siddiqi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Software engineer in Lahore building full-stack products and AI tools for real businesses.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2317081C'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23FF5C6C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Hanken+Grotesk:wght@400;500;700&family=Mr+Dafoe&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header id="nav">
+  <a class="logo" href="#home" aria-label="AWS, back to top">AWS.</a>
+  <button id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links" aria-label="Main">
+    <a href="#about">About</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+    <a class="star" href="https://github.com/Ab-Wb-Sid/my-portfolio" target="_blank" rel="noreferrer">Star this site on GitHub</a>
+  </nav>
+</header>
+
+<aside id="social" aria-label="Social links">
+  <a href="https://github.com/Ab-Wb-Sid" target="_blank" rel="noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.69-.22.69-.48v-1.86c-2.52.46-3.17-.62-3.37-1.18-.11-.28-.6-1.17-1.03-1.41-.35-.19-.85-.65-.01-.66.79-.01 1.35.72 1.54 1.02.9 1.51 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.23-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.28.1-2.65 0 0 .84-.26 2.75 1.03a9.3 9.3 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.37.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.69 0 3.84-2.34 4.69-4.56 4.94.36.31.67.91.67 1.85V21c0 .26.19.58.69.48A10 10 0 0 0 12 2Z"/></svg></a>
+  <a href="https://www.instagram.com/ab_wb_sid" target="_blank" rel="noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg></a>
+  <a href="mailto:connect.abdulwahabsiddiqi@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 4h18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm17 3.3-8 6.7-8-6.7V18h16V7.3ZM5.1 6l6.9 5.6L18.9 6H5.1Z"/></svg></a>
+  <a href="https://www.linkedin.com/in/abdulwahabsiddiqi" target="_blank" rel="noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002ZM7 8.48H3V21h4V8.48Zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68Z"/></svg></a>
+</aside>
+
+<main>
+<section id="home">
+  <div class="pin">
+    <p class="hello">Hello, I’m</p>
+    <h1>Abdul Wahab Siddiqi</h1>
+    <div class="intro">
+      <p>Software engineer in Lahore. I build full-stack products and AI tools that take the busywork out of running a business.</p>
+      <div class="acts"><a class="btn" href="#contact">Say hello</a><a class="lnk" href="#projects">View my projects</a></div>
+    </div>
+    <div class="score" hidden>
+      <p id="hint">Move your bat. Light every letter of my name.</p>
+      <p class="nums"><span>Rally <b id="rally">0</b></span><span>Best <b id="best">0</b></span><button id="snd" aria-pressed="false">Sound off</button><button class="pause" hidden>Pause</button></p>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="in two">
+    <div class="slot tall" data-stage="1"><div class="me"><img src="img/sid-cut.webp" width="480" height="655" alt="Abdul Wahab Siddiqi, arms crossed, in a dark blazer and turtleneck"></div></div>
+    <div>
+      <h2>About me</h2>
+      <p class="lead">I’m a software engineering student in Lahore, with one foot in code and the other in entrepreneurship.</p>
+      <p>I like taking an idea all the way to something people use: an online shop with its own back office, a clinic assistant that books visits by chat, a model that sorts waste from a photo. Before I write code I ask who it’s for, what it saves them and how it will grow.</p>
+      <dl>
+        <div><dt>Full-stack</dt><dd>React and Next.js in front, Node.js and FastAPI behind, SQL or MongoDB underneath.</dd></div>
+        <div><dt>AI and machine learning</dt><dd>Chat assistants, automation, and models I train and test myself.</dd></div>
+        <div><dt>Entrepreneurship</dt><dd>Finding the problem, shaping the product, then getting it in front of customers.</dd></div>
+        <div><dt>Mentorship</dt><dd>Hands-on help with programming, design and marketing.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <article class="in two">
+    <div><h2>Web design</h2><p class="lead">Sites people remember, and find easy to use.</p><p>I start with what the site has to do for your business, sketch it, then design every screen from phone to desktop, motion included.</p></div>
+    <div class="slot" data-stage="2"></div>
+  </article>
+  <article class="in two flip">
+    <div class="slot" data-stage="3"></div>
+    <div><h2>Web development</h2><p class="lead">From the first screen to the database.</p><p>I build shops, dashboards and booking systems with React, Next.js, Node.js and FastAPI, with logins, payments and data handled securely.</p></div>
+  </article>
+  <article class="in two">
+    <div><h2>AI and automation</h2><p class="lead">Hand the repeat work to software.</p><p>I build assistants that answer customers, take bookings and prepare quotations, connected to tools you already use, like WhatsApp, Gmail and Google Sheets.</p></div>
+    <div class="slot" data-stage="4"></div>
+  </article>
+</section>
+
+<section id="skills">
+  <div class="in globe">
+    <div class="side"><h2>Skills</h2><p id="how">Drag the globe to spin it. Pick a skill to see where I used it.</p>
+      <div class="tabs"><button id="tTech" aria-pressed="true">Technical</button><button id="tSoft" aria-pressed="false">Non-technical</button></div>
+      <div id="picked" aria-live="polite"></div></div>
+    <div class="slot ball" data-stage="5" id="globe"></div>
+    <div id="soft" hidden></div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="in"><h2>Selected projects</h2><div id="list"></div></div>
+</section>
+
+<section id="contact">
+  <div id="court"></div>
+  <div class="in serve">
+    <div class="yours"><h2>Your serve</h2><p>Have a project in mind, or just want to chat? Send it over the net.</p><p><a href="mailto:connect.abdulwahabsiddiqi@gmail.com">connect.abdulwahabsiddiqi<wbr>@gmail.com</a><br>Lahore, Pakistan</p></div>
+    <form id="form" action="https://formspree.io/f/xdkazezp" method="post">
+      <label for="fName">Your name</label><input id="fName" name="name" autocomplete="name" required>
+      <label for="fMail">Email address</label><input id="fMail" name="email" type="email" autocomplete="email" required>
+      <label for="fTel">Phone number (optional)</label><input id="fTel" name="phone" type="tel" autocomplete="tel">
+      <label for="fMsg">Your message</label><textarea id="fMsg" name="message" rows="4" required></textarea>
+      <button class="btn">Send message</button><p id="sent" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><p>Designed and built by Abdul Wahab Siddiqi</p><a href="#home">Back to the first serve</a></footer>
+
+<div id="case" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="caseT" hidden></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="main.js"></script>
+</body>
 </html>

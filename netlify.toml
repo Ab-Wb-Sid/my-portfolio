@@ -1,8 +1,14 @@
 [build]
-  command = "npm run build"
-  publish = "dist"
+  command = "echo 'Static site, nothing to build'"
+  publish = "."
+
+# Links to the old site's pages keep working
+[[redirects]]
+  from = "/projects/:slug"
+  to = "/#:slug"
+  status = 302
 
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+  from = "/about"
+  to = "/#about"
+  status = 302
