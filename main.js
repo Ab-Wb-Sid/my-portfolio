@@ -163,6 +163,14 @@ function start() {
   const me = $('.me'), photo = $('.me img'), slots = $$('.slot'), home = $('#home'), about = $('#about'), proj = $('#projects'), contact = $('#contact'), courtEl = $('#court'), u = swarm.u, v = new THREE.Vector3();
   const ease = (t) => { t = gsap.utils.clamp(0, 1, t); return t * t * (3 - 2 * t); };
   const vp = (x, y, ww, hh) => { renderer.setViewport(x, h - y - hh, ww, hh); };
+  // The band between "Hello, I'm" and the introduction, where the 3D name has to fit
+  const hello = $('.hello'), intro = $('.intro'), net = $('#net'), room = { top: 0, bottom: 0 }; let low = false;
+  const measure = () => {
+    low = innerHeight < 520; if (low || phone) hello.style.top = '';
+    court.low = low; room.top = low || phone ? hello.offsetTop + hello.offsetHeight + (low ? 0 : 6) : 58 + hello.offsetHeight + 8;
+    room.bottom = intro.offsetTop - (low ? 6 : phone ? Math.min(innerHeight * 0.12, 96) : 0);
+  };
+  measure(); document.fonts.ready.then(measure); addEventListener('resize', measure);
   let shown = 0, clock = 0;
 
   gsap.ticker.add((time, ms) => {
@@ -173,11 +181,11 @@ function start() {
     mouse.sx += (mouse.x - mouse.sx) * 0.06; mouse.sy += (mouse.y - mouse.sy) * 0.06;
     renderer.clear();
 
-    const hb = home.getBoundingClientRect(), hp = gsap.utils.clamp(0, 1, -hb.top / (hb.height - H)), cb = courtEl.getBoundingClientRect(), pb = proj.getBoundingClientRect();
+    const hb = home.getBoundingClientRect(), hp = gsap.utils.clamp(0, 1, -hb.top / (hb.height - H)), cb = (net.offsetHeight ? net : courtEl).getBoundingClientRect(), pb = proj.getBoundingClientRect();
     // 1. the court
     if (hb.bottom > H * 0.35 && hp < 0.995) {
-      const fly = still ? 0 : hp; court.update(dt, 'hero', fly); court.frame('hero', fly, w, h, still ? 0 : mouse.sx, still ? 0 : mouse.sy); court.tableG.visible = court.bat.visible = court.ball.visible = fly < 0.7; vp(0, 0, w, h); renderer.render(court.scene, court.cam);
-      if (hp < 0.01 && !phone) { v.set(-court.wall / 2, court.top, -9.4).project(court.cam); const hl = $('.hello'); hl.style.top = Math.max(58, (0.5 - v.y * 0.5) * h - hl.offsetHeight - 6) + 'px'; }
+      const fly = still ? 0 : hp; court.update(dt, 'hero', fly); court.frame('hero', fly, w, h, still ? 0 : mouse.sx, still ? 0 : mouse.sy, room); court.tableG.visible = court.bat.visible = court.ball.visible = fly < 0.7; vp(0, 0, w, h); renderer.render(court.scene, court.cam);
+      if (hp < 0.01 && !phone && !low) { v.set(-court.wall / 2, court.top, -9.4).project(court.cam); hello.style.top = Math.max(58, (0.5 - v.y * 0.5) * h - hello.offsetHeight - 6) + 'px'; }
     }
     const inContact = cb.top < H && cb.bottom > 0;
     if (inContact) {

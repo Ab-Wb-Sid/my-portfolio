@@ -136,7 +136,7 @@ export class Court {
     const reach = this.tall ? 3.6 : 6.4, x = clamp(l.home.x * 0.35 + rand(-1.5, 1.5), -reach, reach);
     this.fly(new V(x, R, rand(2.2, 4.4)), 0.78, () => {
       this.squash = 1; this.onTick?.(0.7);
-      this.land = clamp(x + rand(-1.6, 1.6), -reach, reach);
+      this.land = clamp(x + rand(-1.6, 1.6), this.low ? 0.5 : -reach, reach);
       this.fly(new V(this.land, 1.7, BAT_Z), 0.52, () => this.atBat());
     });
   }
@@ -191,8 +191,8 @@ export class Court {
       else { this.bat.position.copy(this.kept[0]); this.ball.position.copy(this.kept[1]); }
       this.inContact = contact;
     }
-    this.name.visible = !contact; const wide = this.tall && !this.phone;
-    if (contact) this.tableG.scale.set(this.phone ? 11 / this.tableW : 0.62 * (this.fit || 1) * (wide ? 3 : 1), 1, this.phone ? 0.62 : 1.12); else this.tableG.scale.set(this.tall ? 1.5 : 1, 1, this.tall ? 4 : 1.4);
+    this.name.visible = !contact; const wide = this.fit > 1.1;
+    if (contact) this.tableG.scale.set(this.phone ? 11 / this.tableW : 0.62 * (this.fit || 1) * (wide ? 3 : 1), 1, this.phone ? 0.62 : 1.12); else this.tableG.scale.set(this.tall ? 1.5 : 1, 1, this.tall ? 4 : 3);
     this.mid.visible = contact ? this.phone : !this.tall; this.bat.scale.setScalar(contact ? 0.86 : 1);
     if (contact) this.dribble(this.paused && !this.sent ? 0 : dt);
     else if (!this.paused && p < 0.5) this.play(dt);
@@ -217,8 +217,9 @@ export class Court {
     this.trail.instanceMatrix.needsUpdate = true;
   }
 
-  frame(mode, p, w, h, mx, my) {
-    const c = this.cam, a = w / h; c.aspect = a;
+  // room: the free band of the hero in pixels, so the name never runs into the words around it
+  frame(mode, p, w, h, mx, my, room) {
+    const c = this.cam, a = w / h; c.aspect = a; if (c.view) c.clearViewOffset();
     if (mode === 'contact') {
       // Side-on from above: the net stands upright on screen, bat on the left, the form on the right.
       const fit = this.phone ? 1.02 * Math.max(1, 1.25 / a) : Math.max(1, 1.62 / a); this.fit = fit; c.fov = 32; c.position.set(15.5 * fit, 21 * fit, 0); c.lookAt(0.6, 0, 0);
@@ -227,6 +228,16 @@ export class Court {
       c.fov = 32; const e = p * p * (3 - 2 * p);
       c.position.set(mx * 0.9 * (1 - e), lerp(this.tall ? 8.5 : 7.4, 6, e) + my * 0.5, lerp(d, -7, e));
       const ly = this.tall ? (a < 0.65 ? 0.6 : 2.8) : 2.3; this.look ??= new V(); this.look.set(0, lerp(ly, 5, e), lerp(-6, -40, e)); c.lookAt(this.look);
+      if (room && e < 1) {
+        const q = (this.probe ??= new V()), y = (py) => (0.5 - q.set(0, py, -8.9).project(c).y * 0.5) * h, free = Math.max(60, room.bottom - room.top); let top, bottom;
+        for (let i = 0; ; i++) {
+          c.updateProjectionMatrix(); c.updateMatrixWorld(); top = y(this.top + 0.3); bottom = y(-0.4);
+          if (i === 4 || bottom - top <= free * 1.01) break;
+          c.position.z += (c.position.z + 9.4) * ((bottom - top) / free - 1) * (1 - e); c.lookAt(this.look);
+        }
+        const shift = (top < room.top ? room.top - top : bottom > room.bottom ? Math.max(room.bottom - bottom, room.top - top) : 0) * (1 - e);
+        if (shift) c.setViewOffset(w, h, 0, -shift, w, h);
+      }
     }
     c.updateProjectionMatrix(); c.updateMatrixWorld();
   }
